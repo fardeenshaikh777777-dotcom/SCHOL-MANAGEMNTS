@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Portal — Greenwood International School</title>
+<meta name="description" content="Demo teacher dashboard: student list, attendance entry, marks entry, homework/assignment upload, timetable and more.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../" data-page="teacher-portal">
+<div id="loading-screen"><div class="load-mark">GW</div><div class="load-text">Loading portal…</div></div>
+<div id="scroll-progress"></div>
+<div id="navbar-placeholder"></div>
+
+<div class="portal-shell">
+  <aside class="portal-side">
+    <div class="portal-user">
+      <div class="av">AF</div>
+      <div><div class="nm">Dr. Amina Farooqi</div><div class="rl">Chemistry · Grade 9-B</div></div>
+    </div>
+    <ul class="portal-nav" style="list-style:none;padding:0;margin:0;">
+      <li><button class="active" data-pane="pane-dashboard" data-title="Dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</button></li>
+      <li><button data-pane="pane-students" data-title="Student List"><i class="fa-solid fa-users"></i> Student List</button></li>
+      <li><button data-pane="pane-attendance" data-title="Attendance Entry"><i class="fa-solid fa-calendar-check"></i> Attendance Entry</button></li>
+      <li><button data-pane="pane-marks" data-title="Marks Entry"><i class="fa-solid fa-pen-ruler"></i> Marks Entry</button></li>
+      <li><button data-pane="pane-homework" data-title="Homework Upload"><i class="fa-solid fa-upload"></i> Homework Upload</button></li>
+      <li><button data-pane="pane-assignment" data-title="Assignment Upload"><i class="fa-solid fa-file-arrow-up"></i> Assignment Upload</button></li>
+      <li><button data-pane="pane-timetable" data-title="Timetable"><i class="fa-solid fa-table-cells"></i> Timetable</button></li>
+      <li><button data-pane="pane-leave" data-title="Leave Request"><i class="fa-solid fa-envelope-open-text"></i> Leave Request</button></li>
+      <li><button data-pane="pane-announcements" data-title="Announcements"><i class="fa-solid fa-bullhorn"></i> Announcements</button></li>
+      <li><button data-pane="pane-reports" data-title="Performance Reports"><i class="fa-solid fa-chart-simple"></i> Performance Reports</button></li>
+    </ul>
+  </aside>
+
+  <main class="portal-main">
+    <div class="portal-topbar">
+      <div><h2 id="portalPaneTitle">Dashboard</h2><p>Chemistry · Grade 9-B, 10-A, 10-B.</p></div>
+      <span class="chip"><i class="fa-solid fa-circle" style="color:var(--secondary); font-size:.5rem;"></i> Demo data</span>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="portal-pane active" id="pane-dashboard">
+      <div class="kpi-row" id="teachKpiRow"></div>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card-g panel">
+            <div class="panel-head"><h5>Class average by student</h5></div>
+            <div style="height:260px;"><canvas id="teachAvgChart"></canvas></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card-g panel">
+            <div class="panel-head"><h5>Recent Announcements</h5></div>
+            <div id="dashAnnounce"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT LIST -->
+    <div class="portal-pane" id="pane-students">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Grade 9-B — Student List</h5><span class="chip" id="studentCountChip"></span></div>
+        <table class="table-g">
+          <thead><tr><th>Name</th><th>Roll No.</th><th>Attendance</th><th>Average</th></tr></thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ATTENDANCE ENTRY -->
+    <div class="portal-pane" id="pane-attendance">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Mark Attendance — Today</h5><button class="btn-g btn-sm btn-primary" id="saveAttendance"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
+        <table class="table-g"><thead><tr><th>Name</th><th>Roll No.</th><th>Status</th></tr></thead><tbody id="attendanceEntryTable"></tbody></table>
+      </div>
+    </div>
+
+    <!-- MARKS ENTRY -->
+    <div class="portal-pane" id="pane-marks">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Enter Marks — Chemistry, Term 3</h5><button class="btn-g btn-sm btn-primary" id="saveMarks"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
+        <table class="table-g"><thead><tr><th>Name</th><th>Roll No.</th><th>Marks (/100)</th></tr></thead><tbody id="marksEntryTable"></tbody></table>
+      </div>
+    </div>
+
+    <!-- HOMEWORK UPLOAD -->
+    <div class="portal-pane" id="pane-homework">
+      <div class="card-g panel" style="max-width:600px;">
+        <h5 class="mb-3">Upload Homework</h5>
+        <form class="form-g row g-3" data-demo-form="Homework has been posted for Grade 9-B.">
+          <div class="col-12"><label>Title</label><input class="form-control" required placeholder="e.g. Exercise 7.2 — Quadratic Equations"></div>
+          <div class="col-md-6"><label>Class</label><select class="form-select"><option>Grade 9-B</option><option>Grade 10-A</option><option>Grade 10-B</option></select></div>
+          <div class="col-md-6"><label>Due Date</label><input type="date" class="form-control" required></div>
+          <div class="col-12"><label>Instructions</label><textarea class="form-control" rows="3"></textarea></div>
+          <div class="col-12"><div class="upload-box"><i class="fa-solid fa-cloud-arrow-up" style="font-size:1.6rem;"></i><p class="mt-2 mb-0">Click or drag a file to attach (demo)</p></div></div>
+          <div class="col-12"><button type="submit" class="btn-g btn-primary btn-block"><i class="fa-solid fa-upload"></i> Post Homework</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ASSIGNMENT UPLOAD -->
+    <div class="portal-pane" id="pane-assignment">
+      <div class="card-g panel" style="max-width:600px;">
+        <h5 class="mb-3">Upload Assignment / Project</h5>
+        <form class="form-g row g-3" data-demo-form="Assignment has been posted for the selected class.">
+          <div class="col-12"><label>Assignment Title</label><input class="form-control" required placeholder="e.g. Term Project — Titration Report"></div>
+          <div class="col-md-6"><label>Class</label><select class="form-select"><option>Grade 9-B</option><option>Grade 10-A</option><option>Grade 10-B</option></select></div>
+          <div class="col-md-6"><label>Deadline</label><input type="date" class="form-control" required></div>
+          <div class="col-12"><div class="upload-box"><i class="fa-solid fa-file-arrow-up" style="font-size:1.6rem;"></i><p class="mt-2 mb-0">Click or drag files to attach (demo)</p></div></div>
+          <div class="col-12"><button type="submit" class="btn-g btn-primary btn-block"><i class="fa-solid fa-upload"></i> Post Assignment</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TIMETABLE -->
+    <div class="portal-pane" id="pane-timetable">
+      <div class="card-g panel" style="overflow-x:auto;">
+        <div class="panel-head"><h5>My Weekly Timetable</h5></div>
+        <table class="timetable-g" id="teachTimetable" style="min-width:640px;"></table>
+      </div>
+    </div>
+
+    <!-- LEAVE REQUEST -->
+    <div class="portal-pane" id="pane-leave">
+      <div class="card-g panel" style="max-width:560px;">
+        <h5 class="mb-3">Submit a Leave Request</h5>
+        <form class="form-g row g-3" data-demo-form="Your leave request has been sent to the Vice Principal for approval.">
+          <div class="col-md-6"><label>From Date</label><input type="date" class="form-control" required></div>
+          <div class="col-md-6"><label>To Date</label><input type="date" class="form-control" required></div>
+          <div class="col-12"><label>Reason</label><textarea class="form-control" rows="3" required></textarea></div>
+          <div class="col-12"><button type="submit" class="btn-g btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Submit Request</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENTS -->
+    <div class="portal-pane" id="pane-announcements">
+      <div class="card-g panel" style="max-width:640px;">
+        <h5 class="mb-3">Post an Announcement</h5>
+        <form class="form-g row g-3 mb-4" data-demo-form="Announcement posted to your classes.">
+          <div class="col-12"><label>Message</label><textarea class="form-control" rows="3" required placeholder="e.g. Lab safety quiz moved to Friday"></textarea></div>
+          <div class="col-12"><button type="submit" class="btn-g btn-primary"><i class="fa-solid fa-bullhorn"></i> Post</button></div>
+        </form>
+        <div id="announceList"></div>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE REPORTS -->
+    <div class="portal-pane" id="pane-reports">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Class performance distribution</h5></div>
+        <div style="height:280px;"><canvas id="perfChart"></canvas></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="chatbot-placeholder"></div>
+<div id="search-modal-placeholder"></div>
+<button id="scrollTopBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/portal.js"></script>
+<script>
+  initPortalNav();
+  const T = TEACHER;
+
+  document.getElementById('teachKpiRow').innerHTML = `
+    <div class="card-g kpi-card"><div><div class="kv">${T.students.length}</div><div class="kl">Students (9-B)</div></div><div class="ki" style="background:rgba(13,110,253,.1); color:var(--primary);"><i class="fa-solid fa-users"></i></div></div>
+    <div class="card-g kpi-card"><div><div class="kv">${T.classes.length}</div><div class="kl">Classes Taught</div></div><div class="ki" style="background:rgba(32,201,151,.12); color:var(--secondary-dark);"><i class="fa-solid fa-chalkboard"></i></div></div>
+    <div class="card-g kpi-card"><div><div class="kv">${Math.round(T.students.reduce((a,s)=>a+s.attendance,0)/T.students.length)}%</div><div class="kl">Avg. Attendance</div></div><div class="ki" style="background:rgba(255,177,27,.16); color:#a06a00;"><i class="fa-solid fa-calendar-check"></i></div></div>
+    <div class="card-g kpi-card"><div><div class="kv">${Math.round(T.students.reduce((a,s)=>a+s.avg,0)/T.students.length)}%</div><div class="kl">Class Average</div></div><div class="ki" style="background:rgba(13,110,253,.1); color:var(--primary);"><i class="fa-solid fa-star"></i></div></div>`;
+
+  document.getElementById('dashAnnounce').innerHTML = T.announcements.map(a=>`
+    <div class="chat-bubble-msg"><div class="from">${a.title} <small>${a.date}</small></div></div>`).join('');
+
+  makeBarChart(document.getElementById('teachAvgChart'), T.students.map(s=>s.name.split(' ')[0]), T.students.map(s=>s.avg), 'Average %', '#20C997');
+
+  document.getElementById('studentCountChip').textContent = T.students.length + ' students';
+
+  document.getElementById('studentTable').innerHTML = T.students.map(s=>`
+    <tr><td>${s.name}</td><td class="mono">${s.roll}</td><td>${s.attendance}%</td><td>${s.avg}%</td></tr>`).join('');
+
+  document.getElementById('attendanceEntryTable').innerHTML = T.students.map((s,i)=>`
+    <tr><td>${s.name}</td><td class="mono">${s.roll}</td><td>
+      <select class="form-select" style="width:140px; display:inline-block; padding:6px 10px; font-size:.8rem;">
+        <option ${s.attendance>90?'selected':''}>Present</option><option>Late</option><option ${s.attendance<=80?'selected':''}>Absent</option>
+      </select></td></tr>`).join('');
+  document.getElementById('saveAttendance').addEventListener('click', ()=> Swal.fire({toast:true,position:'top-end',icon:'success',title:'Attendance saved',showConfirmButton:false,timer:2200}));
+
+  document.getElementById('marksEntryTable').innerHTML = T.students.map(s=>`
+    <tr><td>${s.name}</td><td class="mono">${s.roll}</td><td><input type="number" class="form-control" style="width:100px; display:inline-block; padding:6px 10px;" value="${s.avg}" min="0" max="100"></td></tr>`).join('');
+  document.getElementById('saveMarks').addEventListener('click', ()=> Swal.fire({toast:true,position:'top-end',icon:'success',title:'Marks saved',showConfirmButton:false,timer:2200}));
+
+  // Reuse STUDENT timetable shape for demo teacher schedule
+  const tt = STUDENT.timetable;
+  let ttHtml = '<thead><tr><th>Time</th>' + tt.days.map(d=>`<th>${d}</th>`).join('') + '</tr></thead><tbody>';
+  tt.slots.forEach((slot,r)=>{
+    ttHtml += `<tr><td class="slot-sub">${slot}</td>` + tt.days.map((d,c)=>{
+      const subj = tt.grid[r][c];
+      return `<td class="slot-main">${subj.includes('Chemistry')||r%3===0 ? 'Chemistry 9-B' : (r%3===1?'Chemistry 10-A':'Free Period')}</td>`;
+    }).join('') + '</tr>';
+  });
+  ttHtml += '</tbody>';
+  document.getElementById('teachTimetable').innerHTML = ttHtml;
+
+  document.getElementById('announceList').innerHTML = T.announcements.map(a=>`
+    <div class="chat-bubble-msg"><div class="from">${a.title} <small>${a.date}</small></div></div>`).join('');
+
+  makeDoughnutChart(document.getElementById('perfChart'),
+    ['A grade (80+)','B grade (60-79)','C grade (<60)'],
+    [T.students.filter(s=>s.avg>=80).length, T.students.filter(s=>s.avg>=60&&s.avg<80).length, T.students.filter(s=>s.avg<60).length]);
+</script>
+</body>
+</html>

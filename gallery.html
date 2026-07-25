@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Greenwood International School</title>
+<meta name="description" content="Photo, video and event galleries from campus life at Greenwood International School.">
+<meta property="og:title" content="Gallery — Greenwood International School">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-base="" data-page="gallery">
+<div id="loading-screen"><div class="load-mark">GW</div><div class="load-text">Loading gallery…</div></div>
+<div id="scroll-progress"></div>
+<div id="navbar-placeholder"></div>
+
+<header class="page-header">
+  <div class="container">
+    <div class="breadcrumb-g"><a href="index.html">Home</a> / Gallery</div>
+    <h1>Gallery</h1>
+    <p>Photos, videos and event highlights from around campus.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="container">
+    <div class="tab-nav" data-aos="fade-up">
+      <button class="tab-btn active" data-tab="gal-photo">Photo Gallery</button>
+      <button class="tab-btn" data-tab="gal-video">Video Gallery</button>
+      <button class="tab-btn" data-tab="gal-event">Event Gallery</button>
+    </div>
+
+    <div class="tab-pane active" id="gal-photo">
+      <div class="grid-cards g-4" id="photoGrid"></div>
+    </div>
+    <div class="tab-pane" id="gal-video">
+      <div class="grid-cards g-3" id="videoGrid"></div>
+    </div>
+    <div class="tab-pane" id="gal-event">
+      <div class="grid-cards g-3" id="eventGrid"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="footer-placeholder"></div>
+<div id="chatbot-placeholder"></div>
+<div id="search-modal-placeholder"></div>
+<button id="scrollTopBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<div id="lightbox-overlay">
+  <button class="lb-close" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <div class="lb-box">
+    <div class="lb-visual" id="lbVisual"><i class="fa-solid fa-image"></i></div>
+    <p id="lbCaption" style="margin-top:16px; color:#dce6fa;"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const photoData = [
+    { cap:"Science Fair", seed:"gw-science-fair" },
+    { cap:"Annual Sports Day", seed:"gw-sports-day" },
+    { cap:"Graduation Ceremony", seed:"gw-graduation" },
+    { cap:"Robotics Workshop", seed:"gw-robotics" },
+    { cap:"Library Reading Hour", seed:"gw-library" },
+    { cap:"Art Exhibition", seed:"gw-art" },
+    { cap:"Independence Day", seed:"gw-independence-day" },
+    { cap:"Campus Grounds", seed:"gw-campus-grounds" }
+  ];
+  document.getElementById('photoGrid').innerHTML = photoData.map((p,i)=>`
+    <div class="gal-item photo-frame" data-aos="fade-up" data-aos-delay="${(i%4)*70}" data-caption="Photo — ${p.cap}" data-type="photo" data-seed="${p.seed}">
+      <img class="img-cover" src="https://picsum.photos/seed/${p.seed}/500/400" alt="${p.cap} at Greenwood International School" loading="lazy">
+      <div class="g-overlay">${p.cap}</div>
+    </div>`).join('');
+
+  // Real, freely-licensed demo video (Blender Foundation, Creative Commons) used as sample content
+  const DEMO_VIDEO_ID = 'aqz-KE-bpKQ';
+  const videos = ["Welcome to Greenwood","Annual Function 2026 Highlights","A Day in Primary Wing","AI Lab Launch"];
+  document.getElementById('videoGrid').innerHTML = videos.map((v,i)=>`
+    <div class="gal-item" data-aos="fade-up" data-aos-delay="${i*80}" data-caption="Video — ${v} (demo)" data-type="video" data-video="${DEMO_VIDEO_ID}">
+      <img class="img-cover" src="https://img.youtube.com/vi/${DEMO_VIDEO_ID}/hqdefault.jpg" alt="${v} thumbnail" loading="lazy">
+      <i class="fa-solid fa-circle-play play"></i>
+      <div class="g-overlay">${v}</div>
+    </div>`).join('');
+
+  const eventData = [
+    { cap:"Parent-Teacher Meeting", seed:"gw-ptm" },
+    { cap:"Annual Sports Day", seed:"gw-sports-day-2" },
+    { cap:"Science Fair 2026", seed:"gw-science-fair-2" },
+    { cap:"Independence Day 2025", seed:"gw-independence-day-2" }
+  ];
+  document.getElementById('eventGrid').innerHTML = eventData.map((v,i)=>`
+    <div class="gal-item photo-frame" data-aos="fade-up" data-aos-delay="${i*80}" data-caption="Event — ${v.cap}" data-type="photo" data-seed="${v.seed}">
+      <img class="img-cover" src="https://picsum.photos/seed/${v.seed}/500/400" alt="${v.cap} at Greenwood International School" loading="lazy">
+      <div class="g-overlay">${v.cap}</div>
+    </div>`).join('');
+
+  initTabs('.tab-btn', '.tab-pane');
+
+  // Lightbox — shows a large photo, or plays the real embedded video
+  const overlay = document.getElementById('lightbox-overlay');
+  const lbVisual = document.getElementById('lbVisual');
+  const lbCaption = document.getElementById('lbCaption');
+  document.addEventListener('click', (e)=>{
+    const item = e.target.closest('.gal-item');
+    if(item){
+      const type = item.getAttribute('data-type');
+      if(type === 'video'){
+        const vid = item.getAttribute('data-video');
+        lbVisual.innerHTML = `<iframe style="position:absolute;inset:0;width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/${vid}?autoplay=1" title="${item.getAttribute('data-caption')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        const seed = item.getAttribute('data-seed');
+        lbVisual.innerHTML = `<img class="img-cover" style="border-radius:inherit;" src="https://picsum.photos/seed/${seed}/1200/750" alt="${item.getAttribute('data-caption')}">`;
+      }
+      lbCaption.textContent = item.getAttribute('data-caption');
+      overlay.classList.add('open');
+    }
+  });
+  document.getElementById('lbClose').addEventListener('click', ()=>{ overlay.classList.remove('open'); lbVisual.innerHTML=''; });
+  overlay.addEventListener('click', (e)=>{ if(e.target===overlay){ overlay.classList.remove('open'); lbVisual.innerHTML=''; } });
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /portals/
+
+Sitemap: https://www.greenwoodschool.edu/sitemap.xml

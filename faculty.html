@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty — Greenwood International School</title>
+<meta name="description" content="Meet the qualified, experienced faculty of Greenwood International School across every department.">
+<meta property="og:title" content="Faculty — Greenwood International School">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-base="" data-page="faculty">
+<div id="loading-screen"><div class="load-mark">GW</div><div class="load-text">Loading faculty…</div></div>
+<div id="scroll-progress"></div>
+<div id="navbar-placeholder"></div>
+
+<header class="page-header">
+  <div class="container">
+    <div class="breadcrumb-g"><a href="index.html">Home</a> / Faculty</div>
+    <h1>Our Faculty</h1>
+    <p>186 qualified educators across every department — filter by subject area below.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="container">
+    <div class="tab-nav" id="deptFilter" data-aos="fade-up"></div>
+    <div class="grid-cards g-4" id="facultyGrid"></div>
+  </div>
+</section>
+</main>
+
+<div id="footer-placeholder"></div>
+<div id="chatbot-placeholder"></div>
+<div id="search-modal-placeholder"></div>
+<button id="scrollTopBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const depts = ["All", ...new Set(FACULTY.map(f=>f.dept))];
+  const filterEl = document.getElementById('deptFilter');
+  const gridEl = document.getElementById('facultyGrid');
+
+  function cardHTML(f){
+    return `<div class="card-g faculty-card" data-aos="fade-up">
+      <span class="stamp-corner"><i class="fa-solid fa-check"></i></span>
+      <div class="avatar">${f.initials}</div>
+      <h4>${f.name}</h4>
+      <div class="dept">${f.dept}</div>
+      <div class="meta">
+        <div><i class="fa-solid fa-certificate"></i> ${f.qual}</div>
+        <div><i class="fa-solid fa-briefcase"></i> ${f.exp}</div>
+        <div><i class="fa-solid fa-envelope"></i> ${f.email}</div>
+        <div><i class="fa-solid fa-clock"></i> ${f.hours}</div>
+      </div>
+    </div>`;
+  }
+  function renderGrid(dept){
+    const list = dept === 'All' ? FACULTY : FACULTY.filter(f=>f.dept===dept);
+    gridEl.innerHTML = list.map(cardHTML).join('');
+  }
+  filterEl.innerHTML = depts.map((d,i)=>`<button class="tab-btn${i===0?' active':''}" data-dept="${d}">${d}</button>`).join('');
+  filterEl.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterEl.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid(btn.getAttribute('data-dept'));
+    });
+  });
+  renderGrid('All');
+</script>
+</body>
+</html>

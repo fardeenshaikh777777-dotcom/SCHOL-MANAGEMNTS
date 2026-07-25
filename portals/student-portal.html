@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal — Greenwood International School</title>
+<meta name="description" content="Demo student dashboard: attendance, marks, report card, timetable, homework, fees, notifications and more.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../" data-page="student-portal">
+<div id="loading-screen"><div class="load-mark">GW</div><div class="load-text">Loading portal…</div></div>
+<div id="scroll-progress"></div>
+<div id="navbar-placeholder"></div>
+
+<div class="portal-shell">
+  <aside class="portal-side">
+    <div class="portal-user">
+      <div class="av" id="stuAvatar">AR</div>
+      <div><div class="nm" id="stuName">Ayesha Raza</div><div class="rl" id="stuRoll">GW-2026-0142</div></div>
+    </div>
+    <ul class="portal-nav" style="list-style:none;padding:0;margin:0;">
+      <li><button class="active" data-pane="pane-dashboard" data-title="Dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</button></li>
+      <li><button data-pane="pane-profile" data-title="Profile"><i class="fa-solid fa-user"></i> Profile</button></li>
+      <li><button data-pane="pane-attendance" data-title="Attendance"><i class="fa-solid fa-calendar-check"></i> Attendance</button></li>
+      <li><button data-pane="pane-marks" data-title="Marks"><i class="fa-solid fa-chart-simple"></i> Marks</button></li>
+      <li><button data-pane="pane-report" data-title="Report Card"><i class="fa-solid fa-file-invoice"></i> Report Card</button></li>
+      <li><button data-pane="pane-timetable" data-title="Timetable"><i class="fa-solid fa-table-cells"></i> Timetable</button></li>
+      <li><button data-pane="pane-homework" data-title="Homework"><i class="fa-solid fa-pen"></i> Homework</button></li>
+      <li><button data-pane="pane-assignments" data-title="Assignments"><i class="fa-solid fa-diagram-project"></i> Assignments</button></li>
+      <li><button data-pane="pane-fees" data-title="Fee Status"><i class="fa-solid fa-sack-dollar"></i> Fee Status</button></li>
+      <li><button data-pane="pane-feehistory" data-title="Fee History"><i class="fa-solid fa-clock-rotate-left"></i> Fee History</button></li>
+      <li><button data-pane="pane-notifications" data-title="Notifications"><i class="fa-solid fa-bell"></i> Notifications</button></li>
+      <li><button data-pane="pane-downloads" data-title="Downloads"><i class="fa-solid fa-download"></i> Downloads</button></li>
+      <li><button data-pane="pane-subjects" data-title="Subjects"><i class="fa-solid fa-book"></i> Subjects</button></li>
+      <li><button data-pane="pane-teachers" data-title="Teachers"><i class="fa-solid fa-chalkboard-user"></i> Teachers</button></li>
+      <li><button data-pane="pane-exams" data-title="Exam Schedule"><i class="fa-solid fa-calendar-days"></i> Exam Schedule</button></li>
+      <li><button data-pane="pane-idcard" data-title="Digital ID Card"><i class="fa-solid fa-id-card"></i> Digital ID Card</button></li>
+      <li><button data-pane="pane-certs" data-title="Certificates"><i class="fa-solid fa-award"></i> Certificates</button></li>
+      <li><button data-pane="pane-leave" data-title="Leave Request"><i class="fa-solid fa-envelope-open-text"></i> Leave Request</button></li>
+    </ul>
+  </aside>
+
+  <main class="portal-main">
+    <div class="portal-topbar">
+      <div><h2 id="portalPaneTitle">Dashboard</h2><p>Welcome back — here's what's happening with your studies.</p></div>
+      <span class="chip"><i class="fa-solid fa-circle" style="color:var(--secondary); font-size:.5rem;"></i> Demo data · Grade 9-B</span>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="portal-pane active" id="pane-dashboard">
+      <div class="kpi-row" id="stuKpiRow"></div>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card-g panel">
+            <div class="panel-head"><h5>Attendance — last 12 months</h5></div>
+            <div style="height:240px;"><canvas id="attChart"></canvas></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card-g panel">
+            <div class="panel-head"><h5>Recent Notifications</h5></div>
+            <div id="dashNotifs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="portal-pane" id="pane-profile">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card-g panel" style="text-align:center;">
+            <div class="avatar" style="width:90px;height:90px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-display);font-weight:700;font-size:1.8rem;margin:0 auto 16px;">AR</div>
+            <h5 id="pName">Ayesha Raza</h5>
+            <p class="chip" style="margin-top:8px;">Grade 9 — Section B</p>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="card-g panel">
+            <table class="table-g">
+              <tbody id="profileTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATTENDANCE -->
+    <div class="portal-pane" id="pane-attendance">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Monthly attendance</h5><span class="badge-g badge-success" id="attBadge">94% overall</span></div>
+        <div style="height:280px;"><canvas id="attChart2"></canvas></div>
+      </div>
+    </div>
+
+    <!-- MARKS -->
+    <div class="portal-pane" id="pane-marks">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Subject-wise marks — Term 3</h5></div>
+        <div style="height:280px; margin-bottom:22px;"><canvas id="marksChart"></canvas></div>
+        <table class="table-g">
+          <thead><tr><th>Subject</th><th>Teacher</th><th>Marks</th><th>Grade</th></tr></thead>
+          <tbody id="marksTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REPORT CARD -->
+    <div class="portal-pane" id="pane-report">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Term 3 Report Card</h5><button class="btn-g btn-sm btn-outline" id="dlReport"><i class="fa-solid fa-download"></i> Download PDF</button></div>
+        <table class="table-g">
+          <thead><tr><th>Subject</th><th>Marks (/100)</th><th>Grade</th><th>Remarks</th></tr></thead>
+          <tbody id="reportTable"></tbody>
+        </table>
+        <div class="divider-dash"></div>
+        <div class="d-flex justify-content-between flex-wrap gap-3">
+          <div><strong>Overall GPA:</strong> 3.8 / 4.0</div>
+          <div><strong>Class Rank:</strong> 4 of 38</div>
+          <div><strong>Attendance:</strong> 94%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMETABLE -->
+    <div class="portal-pane" id="pane-timetable">
+      <div class="card-g panel" style="overflow-x:auto;">
+        <div class="panel-head"><h5>Weekly Timetable</h5></div>
+        <table class="timetable-g" id="timetableTable" style="min-width:640px;"></table>
+      </div>
+    </div>
+
+    <!-- HOMEWORK -->
+    <div class="portal-pane" id="pane-homework">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Homework</h5></div>
+        <table class="table-g">
+          <thead><tr><th>Subject</th><th>Title</th><th>Due</th><th>Status</th></tr></thead>
+          <tbody id="homeworkTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ASSIGNMENTS -->
+    <div class="portal-pane" id="pane-assignments">
+      <div class="grid-cards g-3" id="assignmentsGrid"></div>
+    </div>
+
+    <!-- FEE STATUS -->
+    <div class="portal-pane" id="pane-fees">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="card-g kpi-card"><div><div class="kv" id="feeTotal"></div><div class="kl">Total Fee (Year)</div></div><div class="ki" style="background:rgba(13,110,253,.1); color:var(--primary);"><i class="fa-solid fa-file-invoice-dollar"></i></div></div></div>
+        <div class="col-md-4"><div class="card-g kpi-card"><div><div class="kv" id="feePaid"></div><div class="kl">Paid to Date</div></div><div class="ki" style="background:rgba(32,201,151,.12); color:var(--secondary-dark);"><i class="fa-solid fa-circle-check"></i></div></div></div>
+        <div class="col-md-4"><div class="card-g kpi-card"><div><div class="kv" id="feeDue"></div><div class="kl">Amount Due</div></div><div class="ki" style="background:rgba(255,74,74,.14); color:#c62828;"><i class="fa-solid fa-triangle-exclamation"></i></div></div></div>
+      </div>
+      <div class="card-g panel mt-4">
+        <div class="panel-head"><h5>Payment progress</h5></div>
+        <div class="progress-track"><span id="feeProgressBar" style="width:0%"></span></div>
+        <p style="font-size:.84rem; color:var(--text-muted); margin-top:10px;" id="feeNextDue"></p>
+        <button class="btn-g btn-primary btn-sm mt-2" id="payFeeBtn"><i class="fa-solid fa-credit-card"></i> Pay Now (Demo)</button>
+      </div>
+    </div>
+
+    <!-- FEE HISTORY -->
+    <div class="portal-pane" id="pane-feehistory">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Fee Payment History</h5></div>
+        <table class="table-g">
+          <thead><tr><th>Term</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="feeHistoryTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="portal-pane" id="pane-notifications">
+      <div class="card-g panel" id="notifFull"></div>
+    </div>
+
+    <!-- DOWNLOADS -->
+    <div class="portal-pane" id="pane-downloads">
+      <div class="card-g panel"><div id="downloadsList"></div></div>
+    </div>
+
+    <!-- SUBJECTS -->
+    <div class="portal-pane" id="pane-subjects">
+      <div class="grid-cards g-3" id="subjectsGrid"></div>
+    </div>
+
+    <!-- TEACHERS -->
+    <div class="portal-pane" id="pane-teachers">
+      <div class="grid-cards g-3" id="teachersGrid"></div>
+    </div>
+
+    <!-- EXAM SCHEDULE -->
+    <div class="portal-pane" id="pane-exams">
+      <div class="card-g panel">
+        <div class="panel-head"><h5>Upcoming Examinations</h5></div>
+        <table class="table-g">
+          <thead><tr><th>Subject</th><th>Date</th><th>Time</th><th>Room</th></tr></thead>
+          <tbody id="examTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ID CARD -->
+    <div class="portal-pane" id="pane-idcard">
+      <div class="id-card-portal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <span class="mono" style="font-size:.7rem; color:#93a5c8;">GREENWOOD ID</span>
+          <span class="mono" style="font-size:.7rem; color:#93a5c8;">2026–27</span>
+        </div>
+        <div style="width:66px;height:66px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;margin-bottom:14px;">AR</div>
+        <h4 style="color:#fff;">Ayesha Raza</h4>
+        <div class="mono" style="font-size:.78rem; color:#b9c6e0; margin-top:4px;">Grade 9 · Section B</div>
+        <div style="display:flex; justify-content:space-between; margin-top:22px; font-family:var(--font-mono); font-size:.72rem; color:#93a5c8;">
+          <span>ROLL: GW-2026-0142</span><span>DOB: 14 Mar 2011</span>
+        </div>
+      </div>
+      <button class="btn-g btn-outline btn-sm mt-3" id="dlIdCard"><i class="fa-solid fa-download"></i> Download ID Card</button>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div class="portal-pane" id="pane-certs">
+      <div class="grid-cards g-3" id="certsGrid"></div>
+    </div>
+
+    <!-- LEAVE REQUEST -->
+    <div class="portal-pane" id="pane-leave">
+      <div class="card-g panel" style="max-width:560px;">
+        <h5 class="mb-3">Submit a Leave Request</h5>
+        <form class="form-g row g-3" data-demo-form="Your leave request has been sent to the class teacher for approval.">
+          <div class="col-md-6"><label>From Date</label><input type="date" class="form-control" required></div>
+          <div class="col-md-6"><label>To Date</label><input type="date" class="form-control" required></div>
+          <div class="col-12"><label>Reason</label><textarea class="form-control" rows="3" required placeholder="Briefly describe the reason for leave"></textarea></div>
+          <div class="col-12"><button type="submit" class="btn-g btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Submit Request</button></div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="chatbot-placeholder"></div>
+<div id="search-modal-placeholder"></div>
+<button id="scrollTopBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/portal.js"></script>
+<script>
+  initPortalNav();
+  const S = STUDENT;
+
+  // KPI row
+  document.getElementById('stuKpiRow').innerHTML = `
+    <div class="card-g kpi-card"><div><div class="kv">${S.attendance}%</div><div class="kl">Attendance</div></div><div class="ki" style="background:rgba(13,110,253,.1); color:var(--primary);"><i class="fa-solid fa-calendar-check"></i></div></div>
+    <div class="card-g kpi-card"><div><div class="kv">${S.gpa}</div><div class="kl">Current GPA</div></div><div class="ki" style="background:rgba(32,201,151,.12); color:var(--secondary-dark);"><i class="fa-solid fa-star"></i></div></div>
+    <div class="card-g kpi-card"><div><div class="kv">${S.homework.filter(h=>h.status==='pending').length}</div><div class="kl">Pending Homework</div></div><div class="ki" style="background:rgba(255,177,27,.16); color:#a06a00;"><i class="fa-solid fa-pen"></i></div></div>
+    <div class="card-g kpi-card"><div><div class="kv">PKR ${(S.fees.due/1000).toFixed(0)}K</div><div class="kl">Fee Due</div></div><div class="ki" style="background:rgba(255,74,74,.14); color:#c62828;"><i class="fa-solid fa-sack-dollar"></i></div></div>`;
+
+  // Dashboard notifications
+  document.getElementById('dashNotifs').innerHTML = S.notifications.map(n=>`
+    <div class="chat-bubble-msg"><div class="from">${n.text} <small>${n.time}</small></div></div>`).join('');
+
+  // Attendance charts
+  const monthsLbl = ["Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul"];
+  makeLineChart(document.getElementById('attChart'), monthsLbl, S.attendanceMonthly, 'Attendance %');
+  makeLineChart(document.getElementById('attChart2'), monthsLbl, S.attendanceMonthly, 'Attendance %');
+
+  // Marks
+  makeBarChart(document.getElementById('marksChart'), S.subjects.map(s=>s.name), S.subjects.map(s=>s.marks), 'Marks', '#0D6EFD');
+  document.getElementById('marksTable').innerHTML = S.subjects.map(s=>`<tr><td>${s.name}</td><td>${s.teacher}</td><td>${s.marks}</td><td><span class="badge-g badge-info">${s.grade}</span></td></tr>`).join('');
+  document.getElementById('reportTable').innerHTML = S.subjects.map(s=>`<tr><td>${s.name}</td><td>${s.marks}</td><td><span class="badge-g badge-success">${s.grade}</span></td><td style="color:var(--text-muted);font-size:.82rem;">Consistent effort this term</td></tr>`).join('');
+
+  // Profile
+  document.getElementById('profileTable').innerHTML = `
+    <tr><td>Full Name</td><td>${S.name}</td></tr>
+    <tr><td>Roll Number</td><td class="mono">${S.roll}</td></tr>
+    <tr><td>Grade / Section</td><td>${S.grade}</td></tr>
+    <tr><td>Date of Birth</td><td>${S.dob}</td></tr>
+    <tr><td>Guardian</td><td>Mr. Raza Ahmed</td></tr>
+    <tr><td>Contact</td><td>+92 300 9988776</td></tr>
+    <tr><td>Blood Group</td><td>B+</td></tr>`;
+
+  // Timetable
+  const tt = S.timetable;
+  let ttHtml = '<thead><tr><th>Time</th>' + tt.days.map(d=>`<th>${d}</th>`).join('') + '</tr></thead><tbody>';
+  tt.slots.forEach((slot,r)=>{
+    ttHtml += `<tr><td class="slot-sub">${slot}</td>` + tt.days.map((d,c)=>`<td class="slot-main">${tt.grid[r][c]}</td>`).join('') + '</tr>';
+  });
+  ttHtml += '</tbody>';
+  document.getElementById('timetableTable').innerHTML = ttHtml;
+
+  // Homework
+  const statusBadge = st => st==='submitted' ? '<span class="badge-g badge-info">Submitted</span>' : st==='graded' ? '<span class="badge-g badge-success">Graded</span>' : '<span class="badge-g badge-warn">Pending</span>';
+  document.getElementById('homeworkTable').innerHTML = S.homework.map(h=>`<tr><td>${h.subject}</td><td>${h.title}</td><td>${h.due}</td><td>${statusBadge(h.status)}</td></tr>`).join('');
+
+  // Assignments (bigger, project-style items)
+  const ASSIGNMENTS = [
+    { title:"Chemistry Practical Report — Titration", subject:"Chemistry", due:"Jul 27, 2026", status:"pending" },
+    { title:"CS Term Project — Weather App", subject:"Computer Science", due:"Aug 3, 2026", status:"pending" },
+    { title:"English Research Essay — Climate Policy", subject:"English", due:"Jul 22, 2026", status:"submitted" },
+    { title:"Biology Poster — Human Circulatory System", subject:"Biology", due:"Jul 15, 2026", status:"graded" }
+  ];
+  document.getElementById('assignmentsGrid').innerHTML = ASSIGNMENTS.map(a=>`
+    <div class="card-g facility-card">
+      <div class="ico"><i class="fa-solid fa-diagram-project"></i></div>
+      <h5>${a.title}</h5>
+      <p>${a.subject} · Due ${a.due}</p>
+      <div class="mt-2">${statusBadge(a.status)}</div>
+    </div>`).join('');
+
+  // Fees
+  document.getElementById('feeTotal').textContent = 'PKR ' + S.fees.total.toLocaleString();
+  document.getElementById('feePaid').textContent = 'PKR ' + S.fees.paid.toLocaleString();
+  document.getElementById('feeDue').textContent = 'PKR ' + S.fees.due.toLocaleString();
+  const feePct = Math.round((S.fees.paid / S.fees.total) * 100);
+  document.getElementById('feeProgressBar').style.width = feePct + '%';
+  document.getElementById('feeNextDue').textContent = `${feePct}% paid — next installment of PKR ${S.fees.due.toLocaleString()} due ${S.fees.nextDue}.`;
+  document.getElementById('feeHistoryTable').innerHTML = S.feeHistory.map(f=>`<tr><td>${f.term}</td><td>PKR ${f.amount.toLocaleString()}</td><td>${f.date}</td><td><span class="badge-g ${f.status==='Paid'?'badge-success':'badge-warn'}">${f.status}</span></td></tr>`).join('');
+  document.getElementById('payFeeBtn').addEventListener('click', ()=> Swal.fire({icon:'info', title:'Demo Mode', text:'Payment gateway is not connected in this frontend-only demo.', confirmButtonColor:'#0D6EFD'}));
+
+  // Notifications full
+  const notifIcon = t => t==='warn' ? 'fa-triangle-exclamation' : t==='success' ? 'fa-circle-check' : 'fa-circle-info';
+  document.getElementById('notifFull').innerHTML = S.notifications.map(n=>`
+    <div class="chat-bubble-msg"><div class="from"><i class="fa-solid ${notifIcon(n.type)}"></i> ${n.text} <small>${n.time}</small></div></div>`).join('');
+
+  // Downloads
+  document.getElementById('downloadsList').innerHTML = S.downloads.map(d=>`
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 6px; border-bottom:1px solid var(--border);">
+      <div><i class="fa-solid fa-file-pdf" style="color:#c62828; margin-right:10px;"></i> ${d.name} <span style="color:var(--text-muted); font-size:.78rem;">(${d.size})</span></div>
+      <button class="btn-g btn-sm btn-outline dl-btn"><i class="fa-solid fa-download"></i></button>
+    </div>`).join('');
+
+  // Subjects
+  document.getElementById('subjectsGrid').innerHTML = S.subjects.map(s=>`
+    <div class="card-g facility-card"><div class="ico"><i class="fa-solid fa-book"></i></div><h5>${s.name}</h5><p>Taught by ${s.teacher}</p></div>`).join('');
+
+  // Teachers (unique from subjects)
+  const uniqTeachers = [...new Map(S.subjects.map(s=>[s.teacher, s])).values()];
+  document.getElementById('teachersGrid').innerHTML = uniqTeachers.map(t=>`
+    <div class="card-g facility-card"><div class="ico"><i class="fa-solid fa-chalkboard-user"></i></div><h5>${t.teacher}</h5><p>${t.name} teacher</p></div>`).join('');
+
+  // Exams
+  document.getElementById('examTable').innerHTML = S.exams.map(e=>`<tr><td>${e.subject}</td><td>${e.date}</td><td>${e.time}</td><td>${e.room}</td></tr>`).join('');
+
+  // Certificates
+  document.getElementById('certsGrid').innerHTML = S.certificates.map(c=>`
+    <div class="card-g facility-card"><div class="ico"><i class="fa-solid fa-award"></i></div><h5>${c.title}</h5><p>Awarded ${c.date}</p></div>`).join('');
+
+  // Download buttons (demo)
+  document.addEventListener('click', (e)=>{
+    if(e.target.closest('#dlReport, #dlIdCard, .dl-btn')){
+      Swal.fire({ toast:true, position:'top-end', icon:'success', title:'Download started (demo)', showConfirmButton:false, timer:2200 });
+    }
+  });
+</script>
+</body>
+</html>
